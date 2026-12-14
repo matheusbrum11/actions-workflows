@@ -105,6 +105,12 @@ The features documented here (gitleaks/squawk steps, `mode`,
 **`v1.2.0`**: consumers should pin `@v1.2.0` (or `@v1` once it is moved to it).
 Consumers still pinned to `v1.0.x`/`v1.1.0` are unaffected.
 
+### v1.3.1
+
+- **`kmp-ci`:** new optional input `timeout-minutes` (default `20`, same as before). The
+  VanB app full gate reached 14 to 18 minutes and was cancelled at 20 twice on the
+  release 0.7.0 PR; it passes `35`.
+
 ### v1.3.0 (fewer Actions minutes)
 
 Same quality gate, fewer billed minutes. The owner creates the `v1.3.0` tag after

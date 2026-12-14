@@ -104,6 +104,7 @@ jobs:
 | `working-directory` | Directory that holds the Gradle build | `"."` |
 | `mode` | `full` (PR gate) or `deploy` (push to `main`/`release/**`: only `assembleDebug`, no lint/tests/coverage) | `"full"` |
 | `configuration-cache` | Adds `--configuration-cache` to the `full` Gradle call. Enable only after testing that the project supports it | `false` |
+| `timeout-minutes` | Job timeout. Raise it only when the `full` gate of the project no longer fits (VanB app: 35, screenshot tests) | `20` |
 
 Ao contrário do Ktor, o KMP não tem passo de migrations. O gitleaks (`8.30.1`, só os
 commits do PR, saída `--redact`, `.gitleaks.toml` opcional na raiz) é um passo do job
