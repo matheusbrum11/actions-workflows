@@ -37,6 +37,10 @@ on:
         description: "Pass --configuration-cache to the full-mode Gradle invocation. Enable only if the project supports it."
         type: boolean
         default: false
+      timeout-minutes:
+        description: "Job timeout in minutes. Raise it only for a project whose full gate no longer fits in 20."
+        type: number
+        default: 20
 
 permissions:
   contents: read
@@ -45,7 +49,7 @@ permissions:
 jobs:
   kmp-ci:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ inputs.timeout-minutes }}
     concurrency:
       group: kmp-ci-build-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
       cancel-in-progress: true
